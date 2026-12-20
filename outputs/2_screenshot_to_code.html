@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudDock — Light Editorial SaaS Recreation</title>
+<style>
+  :root {
+    --page-bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-alt: #F1F5F9;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --indigo: #4F46E5;
+    --indigo-dark: #4338CA;
+    --coral: #F97316;
+    --emerald: #059669;
+    --term-bg: #0F172A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .compare-bar {
+    background: #0F172A; color: #E2E8F0; padding: 9px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; font-size: 13px;
+  }
+  .compare-bar button {
+    background: var(--indigo); color: #FFFFFF; border: none;
+    padding: 6px 14px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 12px;
+  }
+  .ref-overlay { display: none; max-width: 1180px; margin: 18px auto; padding: 0 24px; }
+  .ref-overlay.open { display: block; }
+  .ref-overlay img { width: 100%; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(15,23,42,0.12); }
+
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  nav { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 900; color: var(--ink); text-decoration: none; }
+  .logo-mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--indigo), var(--coral));
+    display: flex; align-items: center; justify-content: center; color: #FFF; font-weight: 900; font-size: 15px;
+  }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700;
+    padding: 8px 14px; border-radius: 8px; transition: all 0.16s ease;
+  }
+  .nav-links a:hover, .nav-links a.active { background: #EEF2FF; color: var(--indigo); }
+  .btn-primary {
+    background: var(--indigo); color: #FFFFFF; border: none; border-radius: 10px;
+    padding: 12px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+  }
+  .btn-primary:hover { background: var(--indigo-dark); }
+  .btn-ghost {
+    background: #FFFFFF; color: var(--ink); border: 1.5px solid #CBD5E1;
+    border-radius: 10px; padding: 12px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; padding: 62px 0 54px; }
+  .eyebrow {
+    display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800;
+    color: var(--coral); background: #FFF7ED; border: 1px solid #FDBA74;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(38px, 4.5vw, 56px); line-height: 1.07; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 18px; }
+  h1 span { color: var(--indigo); display: block; }
+  .lead { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 540px; margin-bottom: 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .terminal {
+    background: var(--term-bg); color: #F8FAFC; border-radius: 18px;
+    padding: 24px 26px; font-family: ui-monospace, monospace; font-size: 13.5px; line-height: 1.95;
+    box-shadow: 0 22px 46px rgba(15, 23, 42, 0.22);
+  }
+  .term-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; color: #94A3B8; font-size: 12px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+
+  /* Sections */
+  section.block { padding: 56px 0; border-top: 1px solid var(--border); }
+  .sec-kicker {
+    font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800;
+    color: var(--indigo); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  }
+  .sec-h2 { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sec-p { font-size: 16px; color: var(--muted); max-width: 640px; margin-bottom: 30px; }
+
+  /* Product cards */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  .icon-box {
+    width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: var(--muted); }
+
+  /* Pricing */
+  .bill-toggle {
+    display: inline-flex; gap: 6px; background: var(--surface-alt); padding: 5px;
+    border-radius: 10px; border: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .bill-btn {
+    border: none; background: transparent; color: var(--muted); padding: 7px 16px;
+    border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .bill-btn.active { background: #FFFFFF; color: var(--indigo); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+  .plan.featured { border: 2px solid var(--indigo); position: relative; }
+  .pop-tag {
+    position: absolute; top: -12px; right: 20px; background: var(--indigo); color: #FFF;
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  }
+  .price { font-size: 38px; font-weight: 900; font-family: ui-monospace, monospace; margin: 12px 0; }
+  .price span { font-size: 14px; font-weight: 600; color: var(--muted); font-family: system-ui, sans-serif; }
+  .perk-list { list-style: none; margin: 16px 0 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); }
+
+  /* Docs */
+  .docs-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .doc-tabs { display: flex; gap: 6px; padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+  .doc-tab {
+    border: none; background: transparent; color: var(--muted); font-weight: 700;
+    padding: 7px 14px; border-radius: 7px; cursor: pointer; font-size: 13px;
+  }
+  .doc-tab.active { background: var(--indigo); color: #FFFFFF; }
+  .doc-code {
+    background: var(--term-bg); color: #E2E8F0; padding: 24px;
+    font-family: ui-monospace, monospace; font-size: 14px; line-height: 1.75; white-space: pre-wrap;
+  }
+
+  /* Changelog */
+  .log-list { display: flex; flex-direction: column; gap: 14px; }
+  .log-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  }
+  .log-ver {
+    font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; background: #EEF2FF; color: var(--indigo);
+  }
+  .log-date { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); min-width: 96px; }
+
+  footer {
+    border-top: 1px solid var(--border); background: var(--surface); padding: 26px 0;
+    font-size: 13px; color: var(--muted);
+  }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  #toast {
+    position: fixed; bottom: 20px; right: 20px; background: #0F172A; color: #FFFFFF;
+    padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; display: none;
+    box-shadow: 0 10px 26px rgba(15,23,42,0.28); z-index: 50;
+  }
+  @media (max-width: 880px) {
+    .hero, .grid3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="compare-bar">
+    <span><strong>Screenshot-to-Code Output</strong> · Distinct light editorial indigo theme with 4 live navigation sections</span>
+    <button id="toggleRef">Toggle Original Wireframe</button>
+  </div>
+
+  <div class="ref-overlay" id="refBox">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Original input: inputs/2_screenshot_to_code_reference.svg</div>
+    <img src="../inputs/2_screenshot_to_code_reference.svg" alt="Original wireframe reference">
+  </div>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="#top" class="logo"><span class="logo-mark">C</span>CloudDock</a>
+        <div class="nav-links" id="topNav">
+          <a href="#product" class="active">Product</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#docs">Docs</a>
+          <a href="#changelog">Changelog</a>
+        </div>
+        <button class="btn-primary" style="padding:9px 18px;font-size:14px" onclick="notify('Sandbox workspace provisioned!')">Get Started</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">DEPLOY IN 90 SECONDS</div>
+        <h1>Ship containers<span>without YAML hell.</span></h1>
+        <p class="lead">One CLI push provisions TLS, autoscaling, preview links, and live logs across 12 global edge regions automatically.</p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="notify('Free 14-day trial ready.')">Start Free Trial</button>
+          <button class="btn-ghost" onclick="location.hash='#docs'">Read Quickstart</button>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="term-head">
+          <span class="dot" style="background:#F43F5E"></span>
+          <span class="dot" style="background:#F59E0B"></span>
+          <span class="dot" style="background:#10B981"></span>
+          <span style="margin-left:8px">clouddock deploy</span>
+        </div>
+        <div style="color:#38BDF8">$ dock push api-server</div>
+        <div style="color:#94A3B8">Building image.......... 4.2s</div>
+        <div style="color:#94A3B8">Pushing 3 layers........ 1.8s</div>
+        <div style="color:#34D399">✓ TLS cert issued</div>
+        <div style="color:#34D399">✓ 12 regions healthy</div>
+        <div style="color:#FBBF24;margin-top:10px;font-weight:700">Live: https://api.clouddock.dev</div>
+      </div>
+    </section>
+
+    <!-- PRODUCT SECTION -->
+    <section class="block" id="product">
+      <div class="sec-kicker">Product</div>
+      <h2 class="sec-h2">Built for teams that ship daily</h2>
+      <p class="sec-p">Zero Kubernetes boilerplate, predictable rollouts, and instant visibility into every container request.</p>
+      <div class="grid3">
+        <article class="card">
+          <div class="icon-box" style="background:#EEF2FF;color:var(--indigo)">⚡</div>
+          <h3>Zero-Downtime Rollouts</h3>
+          <p>Blue-green health checks shift traffic only after new endpoints pass live verification probes.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" style="background:#ECFDF5;color:var(--emerald)">◈</div>
+          <h3>Instant Branch Previews</h3>
+          <p>Every pull request spins up an isolated HTTPS link in under 30 seconds for fast reviews.</p>
+        </article>
+        <article class="card">
+          <div class="icon-box" style="background:#FFF7ED;color:var(--coral)">◎</div>
+          <h3>Unified Trace Logs</h3>
+          <p>Stream stdout, p95 latency spikes, and crash stacks inside one clean browser console.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="block" id="pricing">
+      <div class="sec-kicker">Pricing</div>
+      <h2 class="sec-h2">Simple, predictable container billing</h2>
+      <p class="sec-p">Start free on hobby apps and scale cleanly when traffic grows. Switch anytime.</p>
+      <div class="bill-toggle">
+        <button class="bill-btn active" data-bill="mo">Monthly</button>
+        <button class="bill-btn" data-bill="yr">Annual (Save 20%)</button>
+      </div>
+      <div class="grid3">
+        <div class="card plan">
+          <h3>Starter</h3>
+          <div class="price" data-mo="$0" data-yr="$0">$0<span>/mo</span></div>
+          <ul class="perk-list">
+            <li>✓ 2 active containers</li>
+            <li>✓ 3 edge regions</li>
+            <li>✓ Community support</li>
+          </ul>
+          <button class="btn-ghost" style="width:100%" onclick="notify('Starter plan selected!')">Start Free</button>
+        </div>
+        <div class="card plan featured">
+          <span class="pop-tag">POPULAR</span>
+          <h3>Pro Team</h3>
+          <div class="price" data-mo="$29" data-yr="$23">$29<span>/mo</span></div>
+          <ul class="perk-list">
+            <li>✓ 20 active containers</li>
+            <li>✓ All 12 global edge regions</li>
+            <li>✓ Unlimited PR preview links</li>
+          </ul>
+          <button class="btn-primary" style="width:100%" onclick="notify('Pro Team trial started!')">Start Pro Trial</button>
+        </div>
+        <div class="card plan">
+          <h3>Enterprise</h3>
+          <div class="price" data-mo="$149" data-yr="$119">$149<span>/mo</span></div>
+          <ul class="perk-list">
+            <li>✓ Dedicated VPC peering</li>
+            <li>✓ 99.99% uptime SLA</li>
+            <li>✓ Priority 24/7 engineering</li>
+          </ul>
+          <button class="btn-ghost" style="width:100%" onclick="notify('Sales demo request logged!')">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCS SECTION -->
+    <section class="block" id="docs">
+      <div class="sec-kicker">Docs</div>
+      <h2 class="sec-h2">Up and running in three commands</h2>
+      <p class="sec-p">Switch tabs below for CLI installation, deploying your first API, or configuring custom domains.</p>
+      <div class="docs-box">
+        <div class="doc-tabs">
+          <button class="doc-tab active" data-doc="install">1. Install CLI</button>
+          <button class="doc-tab" data-doc="deploy">2. Deploy App</button>
+          <button class="doc-tab" data-doc="domain">3. Custom Domain</button>
+        </div>
+        <div class="doc-code" id="docCode">curl -fsSL https://get.clouddock.dev | sh
+dock login --browser
+dock --version</div>
+      </div>
+    </section>
+
+    <!-- CHANGELOG SECTION -->
+    <section class="block" id="changelog">
+      <div class="sec-kicker">Changelog</div>
+      <h2 class="sec-h2">Latest platform releases</h2>
+      <p class="sec-p">Weekly improvements shipping directly from our infrastructure team.</p>
+      <div class="log-list">
+        <div class="log-item"><span class="log-ver">v2.8.0</span><span class="log-date">Dec 16, 2026</span><strong>Autoscaling cold-start cuts</strong><span style="color:var(--muted)">— Edge wake latency dropped from 420ms to 135ms across EU regions.</span></div>
+        <div class="log-item"><span class="log-ver">v2.7.4</span><span class="log-date">Dec 04, 2026</span><strong>Instant rollback button</strong><span style="color:var(--muted)">— Revert broken releases to the previous healthy image in one click.</span></div>
+        <div class="log-item"><span class="log-ver">v2.7.0</span><span class="log-date">Nov 19, 2026</span><strong>Structured JSON log filters</strong><span style="color:var(--muted)">— Filter live stdout traces by status code, route, or latency threshold.</span></div>
+        <div class="log-item"><span class="log-ver">v2.6.2</span><span class="log-date">Nov 02, 2026</span><strong>Automatic Let's Encrypt wildcards</strong><span style="color:var(--muted)">— Branch preview URLs now issue wildcard certs with zero DNS waits.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 CloudDock Inc. · 99.99% Uptime SLA</span>
+      <span>Status · Security · GitHub</span>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+  <script>
+    const docSnippets = {
+      install: 'curl -fsSL https://get.clouddock.dev | sh\ndock login --browser\ndock --version',
+      deploy: 'cd my-api\ndock init --runtime node22\ndock push api-server --regions all',
+      domain: 'dock domains add api.yourdomain.com\ndock certs issue --wildcard\ndock status --live'
+    };
+    document.querySelectorAll('.doc-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('docCode').textContent = docSnippets[btn.dataset.doc];
+      });
+    });
+    document.querySelectorAll('.bill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.bill;
+        document.querySelectorAll('.price').forEach(el => {
+          el.innerHTML = `${el.dataset[mode]}<span>/mo</span>`;
+        });
+      });
+    });
+    document.querySelectorAll('#topNav a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('#topNav a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+    document.getElementById('toggleRef').addEventListener('click', () => {
+      document.getElementById('refBox').classList.toggle('open');
+    });
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+  </script>
+</body>
+</html>

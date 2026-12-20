@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LedgerLeaf — Personal Finance Dashboard (271 Rows)</title>
+<style>
+  :root {
+    --bg: #05110E;
+    --panel: #0B1E18;
+    --panel2: #112A22;
+    --border: rgba(52, 211, 153, 0.18);
+    --text: #ECFDF5;
+    --muted: #86EFAC;
+    --sub: #9CA3AF;
+    --emerald: #10B981;
+    --teal: #2DD4BF;
+    --gold: #F59E0B;
+    --rose: #FB7185;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.10), transparent 34%),
+      var(--bg);
+    color: var(--text);
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 14px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .leaf-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--emerald), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: #05110E; font-size: 18px;
+  }
+  h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
+  .subtitle { font-size: 13px; color: var(--sub); }
+  .btn {
+    background: linear-gradient(135deg, var(--emerald), #059669); color: #05110E;
+    border: none; border-radius: 9px; padding: 10px 18px; font-weight: 800; cursor: pointer; font-size: 13px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+  .kpi-l { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sub); margin-bottom: 6px; font-weight: 700; }
+  .kpi-v { font-size: 26px; font-weight: 900; font-family: ui-monospace, monospace; }
+  .charts-row { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 16px; margin-bottom: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-bottom: 20px; }
+  .ctitle { font-size: 15px; font-weight: 800; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  .legend { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; min-width: 150px; }
+  .leg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .leg-left { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .bar-row { margin-bottom: 11px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-track { height: 9px; border-radius: 999px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--teal)); }
+  .sub-item {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .sub-item:last-child { border-bottom: none; }
+  .sim-btns { display: flex; gap: 6px; }
+  .sbtn {
+    border: 1px solid var(--border); background: var(--panel2); color: var(--sub);
+    padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .sbtn.keep.active { background: rgba(16, 185, 129, 0.22); color: #34D399; border-color: var(--emerald); }
+  .sbtn.revert.active { background: rgba(245, 158, 11, 0.22); color: #FBBF24; border-color: var(--gold); }
+  .sbtn.cancel.active { background: rgba(251, 113, 133, 0.22); color: var(--rose); border-color: var(--rose); }
+  .alert {
+    background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.36);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px;
+    display: flex; justify-content: space-between; gap: 10px;
+  }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  input, select {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+    padding: 9px 12px; border-radius: 8px; font-size: 13px;
+  }
+  input { flex: 1; min-width: 190px; }
+  .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { position: sticky; top: 0; background: var(--panel); text-align: left; color: var(--sub); padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .amt-d { font-family: ui-monospace, monospace; color: var(--text); }
+  .amt-c { font-family: ui-monospace, monospace; color: #34D399; font-weight: 700; }
+  @media (max-width: 960px) { .charts-row, .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="leaf-mark">$</div>
+      <div>
+        <h1>LedgerLeaf Finance</h1>
+        <div class="subtitle">Forest-emerald fintech audit · 271 validated 2026 transactions · Refunds separated cleanly</div>
+      </div>
+    </div>
+    <button class="btn" id="exportBtn">Export Filtered CSV</button>
+  </header>
+
+  <div class="kpis">
+    <div class="card"><div class="kpi-l">Rows Validated</div><div class="kpi-v" id="kpiRows">0</div></div>
+    <div class="card"><div class="kpi-l">Gross Spending</div><div class="kpi-v" id="kpiGross">$0</div></div>
+    <div class="card"><div class="kpi-l">Credits / Refunds</div><div class="kpi-v" style="color:#34D399" id="kpiRef">$0</div></div>
+    <div class="card"><div class="kpi-l">Net Spend</div><div class="kpi-v" style="color:var(--teal)" id="kpiNet">$0</div></div>
+    <div class="card"><div class="kpi-l">Simulated Annual Savings</div><div class="kpi-v" style="color:var(--gold)" id="kpiSave">$0</div></div>
+  </div>
+
+  <!-- NEW INTERACTIVE CHARTS ROW -->
+  <div class="charts-row">
+    <div class="card">
+      <div class="ctitle">
+        <span>Monthly Net Spending (Jan–Dec 2026)</span>
+        <span class="subtitle"><span style="color:var(--gold)">■</span> Outlier Spike Months</span>
+      </div>
+      <svg id="monthlyChart" width="100%" height="230" viewBox="0 0 720 230" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span>Category Share</span><span class="subtitle">Top 5 + Other</span></div>
+      <div class="donut-wrap">
+        <svg id="donutChart" width="176" height="176" viewBox="0 0 180 180"></svg>
+        <div class="legend" id="donutLegend"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ctitle"><span>Spending by Category</span><span class="subtitle">Net of credits</span></div>
+      <div id="catBars"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span>Unusual Expense Alerts</span><span class="subtitle">Threshold: &ge; $250</span></div>
+      <div id="alertsBox"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="ctitle"><span>Recurring Subscriptions — Keep / Revert / Cancel Simulator</span><span class="subtitle" id="simSummary">Monthly saved: $0.00</span></div>
+    <div id="subsBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><span>Transactions Ledger</span><span class="subtitle" id="tblCount"></span></div>
+    <div class="toolbar">
+      <input id="q" placeholder="Search merchant or notes..." />
+      <select id="catFilter"><option value="all">All Categories</option></select>
+      <select id="typeFilter"><option value="all">All Types</option><option value="debit">Debit</option><option value="credit">Credit (Refund)</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Merchant</th><th>Category</th><th>Account</th><th>Notes</th><th style="text-align:right">Amount</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const TX = [{"date": "2026-01-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-01-04", "merchant": "Shell Station", "category": "Transport", "amount": "58.60", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-01-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-01-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-01-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-01-12", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "9.59", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-01-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-01-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-01-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-01-17", "merchant": "CVS Pharmacy", "category": "Health", "amount": "31.67", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-01-18", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "9.80", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-01-19", "merchant": "CVS Pharmacy", "category": "Health", "amount": "11.01", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-01-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-01-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "119.62", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-01-22", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "10.14", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-01-22", "merchant": "Trader Joes", "category": "Groceries", "amount": "75.63", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-01-26", "merchant": "Shell Station", "category": "Transport", "amount": "45.23", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-01-28", "merchant": "Trader Joes", "category": "Groceries", "amount": "41.78", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-01-28", "merchant": "Shell Station", "category": "Transport", "amount": "35.98", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-02-01", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "61.34", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-02-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-02-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-02-07", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "35.28", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-02-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-02-08", "merchant": "Shell Station", "category": "Transport", "amount": "41.98", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-02-09", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "42.50", "type": "credit", "account": "Credit Card", "notes": "Returned USB-C hub"}, {"date": "2026-02-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-02-11", "merchant": "Whole Foods", "category": "Groceries", "amount": "99.71", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-02-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-02-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-02-14", "merchant": "Uber", "category": "Transport", "amount": "18.61", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-02-15", "merchant": "CVS Pharmacy", "category": "Health", "amount": "12.23", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-02-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-02-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-02-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "80.11", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-02-22", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "7.92", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-02-22", "merchant": "Shell Station", "category": "Transport", "amount": "51.45", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-02-25", "merchant": "CVS Pharmacy", "category": "Health", "amount": "34.27", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-02-25", "merchant": "Uber", "category": "Transport", "amount": "16.03", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-02-28", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "10.70", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-03-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-03-02", "merchant": "Local Ramen House", "category": "Dining", "amount": "27.48", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-03-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-03-07", "merchant": "Shell Station", "category": "Transport", "amount": "36.86", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-03-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-03-09", "merchant": "CVS Pharmacy", "category": "Health", "amount": "37.79", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-03-09", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "34.24", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-03-09", "merchant": "Trader Joes", "category": "Groceries", "amount": "88.94", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-03-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-03-12", "merchant": "Chipotle", "category": "Dining", "amount": "19.55", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-03-13", "merchant": "Whole Foods", "category": "Groceries", "amount": "136.63", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-03-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-03-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-03-14", "merchant": "Whole Foods", "category": "Groceries", "amount": "61.68", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-03-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-03-17", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "22.64", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-03-17", "merchant": "Trader Joes", "category": "Groceries", "amount": "87.71", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-03-18", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "6.48", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-03-19", "merchant": "JetBrains All Products Annual", "category": "Cloud & Dev", "amount": "289.00", "type": "debit", "account": "Business Card", "notes": "Annual IDE renewal spike"}, {"date": "2026-03-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-03-20", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "22.62", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-03-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "96.18", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-03-22", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "85.12", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-03-23", "merchant": "Uber", "category": "Transport", "amount": "18.83", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-03-24", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "28.68", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-03-26", "merchant": "Uber", "category": "Transport", "amount": "24.72", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-04-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-04-04", "merchant": "Trader Joes", "category": "Groceries", "amount": "74.17", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-04-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-04-05", "merchant": "Whole Foods", "category": "Groceries", "amount": "49.30", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-04-06", "merchant": "Uber", "category": "Transport", "amount": "22.17", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-04-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-04-08", "merchant": "Whole Foods", "category": "Groceries", "amount": "106.38", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-04-09", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "31.64", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-04-09", "merchant": "Whole Foods", "category": "Groceries", "amount": "110.92", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-04-09", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "21.66", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-04-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-04-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-04-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-04-14", "merchant": "Uber", "category": "Transport", "amount": "26.58", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-04-14", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "29.35", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-04-15", "merchant": "Target", "category": "Groceries", "amount": "18.20", "type": "credit", "account": "Debit Card", "notes": "Damaged item refund"}, {"date": "2026-04-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-04-17", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "73.94", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-04-18", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "26.23", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-04-19", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "5.54", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-04-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-04-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "92.85", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-04-22", "merchant": "Shell Station", "category": "Transport", "amount": "40.68", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-04-22", "merchant": "Local Ramen House", "category": "Dining", "amount": "23.84", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-04-24", "merchant": "CVS Pharmacy", "category": "Health", "amount": "26.79", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-04-26", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "74.95", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-04-28", "merchant": "Uber", "category": "Transport", "amount": "31.76", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-04-28", "merchant": "Chipotle", "category": "Dining", "amount": "25.67", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-04-28", "merchant": "Trader Joes", "category": "Groceries", "amount": "61.21", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-05-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-05-02", "merchant": "Trader Joes", "category": "Groceries", "amount": "70.18", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-05-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-05-06", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "56.27", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-05-06", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "37.18", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-05-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-05-08", "merchant": "Whole Foods", "category": "Groceries", "amount": "67.40", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-05-08", "merchant": "Local Ramen House", "category": "Dining", "amount": "26.73", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-05-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-05-12", "merchant": "CVS Pharmacy", "category": "Health", "amount": "22.19", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-05-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-05-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-05-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-05-17", "merchant": "Local Ramen House", "category": "Dining", "amount": "35.34", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-05-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-05-21", "merchant": "Uber", "category": "Transport", "amount": "14.75", "type": "credit", "account": "Credit Card", "notes": "Fare adjustment credit"}, {"date": "2026-05-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "125.86", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-05-26", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "36.82", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-05-27", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "35.48", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-05-27", "merchant": "CVS Pharmacy", "category": "Health", "amount": "29.10", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-05-28", "merchant": "Whole Foods", "category": "Groceries", "amount": "53.58", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-06-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-06-02", "merchant": "Whole Foods", "category": "Groceries", "amount": "99.33", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-06-04", "merchant": "Local Ramen House", "category": "Dining", "amount": "29.30", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-06-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-06-06", "merchant": "Shell Station", "category": "Transport", "amount": "43.95", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-06-07", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "44.88", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-06-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-06-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-06-13", "merchant": "Local Ramen House", "category": "Dining", "amount": "32.41", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-06-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-06-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-06-14", "merchant": "Uber", "category": "Transport", "amount": "21.74", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-06-15", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "48.28", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-06-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-06-19", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "9.73", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-06-19", "merchant": "CVS Pharmacy", "category": "Health", "amount": "13.89", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-06-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-06-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "122.01", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-06-24", "merchant": "Shell Station", "category": "Transport", "amount": "46.22", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-06-25", "merchant": "Chipotle", "category": "Dining", "amount": "20.92", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-06-26", "merchant": "Uber", "category": "Transport", "amount": "29.45", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-06-27", "merchant": "Whole Foods", "category": "Groceries", "amount": "66.30", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-06-30", "merchant": "Best Buy", "category": "Shopping", "amount": "64.99", "type": "credit", "account": "Credit Card", "notes": "Price match refund"}, {"date": "2026-07-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-07-04", "merchant": "Shell Station", "category": "Transport", "amount": "57.73", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-07-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-07-05", "merchant": "Local Ramen House", "category": "Dining", "amount": "29.89", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-07-07", "merchant": "CVS Pharmacy", "category": "Health", "amount": "33.92", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-07-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-07-09", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "62.40", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-07-09", "merchant": "CVS Pharmacy", "category": "Health", "amount": "16.25", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-07-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-07-11", "merchant": "Delta Airlines Roundtrip", "category": "Travel", "amount": "842.50", "type": "debit", "account": "Credit Card", "notes": "Conference flight booking"}, {"date": "2026-07-11", "merchant": "Local Ramen House", "category": "Dining", "amount": "40.47", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-07-12", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "11.48", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-07-13", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "37.91", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-07-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-07-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-07-16", "merchant": "Uber", "category": "Transport", "amount": "16.61", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-07-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-07-18", "merchant": "Whole Foods", "category": "Groceries", "amount": "55.40", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-07-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-07-20", "merchant": "Chipotle", "category": "Dining", "amount": "24.96", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-07-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "135.87", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-07-23", "merchant": "Chipotle", "category": "Dining", "amount": "21.89", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-07-27", "merchant": "Local Ramen House", "category": "Dining", "amount": "19.15", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-08-01", "merchant": "Local Ramen House", "category": "Dining", "amount": "43.27", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-08-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-08-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-08-05", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "7.28", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-08-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-08-08", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "10.40", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-08-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-08-12", "merchant": "Steam Store", "category": "Entertainment", "amount": "29.99", "type": "credit", "account": "Credit Card", "notes": "Game refund"}, {"date": "2026-08-12", "merchant": "Local Ramen House", "category": "Dining", "amount": "39.33", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-08-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-08-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-08-14", "merchant": "Whole Foods", "category": "Groceries", "amount": "64.24", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-08-15", "merchant": "Local Ramen House", "category": "Dining", "amount": "37.55", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-08-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-08-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-08-20", "merchant": "Trader Joes", "category": "Groceries", "amount": "61.15", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-08-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "84.09", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-08-22", "merchant": "CVS Pharmacy", "category": "Health", "amount": "41.60", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-08-27", "merchant": "CVS Pharmacy", "category": "Health", "amount": "32.22", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-09-01", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "23.13", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-09-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-09-03", "merchant": "Chipotle", "category": "Dining", "amount": "12.96", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-09-03", "merchant": "Chipotle", "category": "Dining", "amount": "14.11", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-09-04", "merchant": "DoorDash", "category": "Dining", "amount": "21.40", "type": "credit", "account": "Credit Card", "notes": "Missing item credit"}, {"date": "2026-09-04", "merchant": "Uber", "category": "Transport", "amount": "12.81", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-09-04", "merchant": "Uber", "category": "Transport", "amount": "31.69", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-09-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-09-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-09-09", "merchant": "CVS Pharmacy", "category": "Health", "amount": "37.41", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-09-09", "merchant": "Chipotle", "category": "Dining", "amount": "25.07", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-09-10", "merchant": "Trader Joes", "category": "Groceries", "amount": "92.09", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-09-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-09-11", "merchant": "Whole Foods", "category": "Groceries", "amount": "55.73", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-09-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-09-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-09-15", "merchant": "Trader Joes", "category": "Groceries", "amount": "47.87", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-09-15", "merchant": "Chipotle", "category": "Dining", "amount": "22.41", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-09-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-09-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-09-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "105.63", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-09-25", "merchant": "Local Ramen House", "category": "Dining", "amount": "37.98", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-09-27", "merchant": "Whole Foods", "category": "Groceries", "amount": "73.26", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-09-28", "merchant": "CVS Pharmacy", "category": "Health", "amount": "14.20", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-10-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-10-03", "merchant": "Trader Joes", "category": "Groceries", "amount": "78.84", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-10-03", "merchant": "Uber", "category": "Transport", "amount": "26.12", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-10-04", "merchant": "Trader Joes", "category": "Groceries", "amount": "66.41", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-10-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-10-07", "merchant": "Shell Station", "category": "Transport", "amount": "39.70", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-10-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-10-08", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "29.08", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-10-09", "merchant": "Whole Foods", "category": "Groceries", "amount": "115.57", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-10-09", "merchant": "Whole Foods", "category": "Groceries", "amount": "112.87", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-10-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-10-11", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "60.72", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-10-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-10-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-10-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-10-17", "merchant": "Shell Station", "category": "Transport", "amount": "60.17", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-10-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-10-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "80.42", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-10-26", "merchant": "CVS Pharmacy", "category": "Health", "amount": "9.26", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-10-27", "merchant": "Micro Center Electronics", "category": "Shopping", "amount": "619.99", "type": "debit", "account": "Credit Card", "notes": "4K monitor replacement"}, {"date": "2026-11-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-11-04", "merchant": "Shell Station", "category": "Transport", "amount": "55.84", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-11-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-11-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-11-09", "merchant": "Trader Joes", "category": "Groceries", "amount": "70.98", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-11-09", "merchant": "CVS Pharmacy", "category": "Health", "amount": "24.99", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-11-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-11-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-11-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-11-15", "merchant": "Chipotle", "category": "Dining", "amount": "15.71", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-11-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-11-18", "merchant": "Whole Foods", "category": "Groceries", "amount": "12.60", "type": "credit", "account": "Debit Card", "notes": "Duplicate scan refund"}, {"date": "2026-11-18", "merchant": "Whole Foods", "category": "Groceries", "amount": "135.12", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-11-19", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "9.81", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-11-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-11-21", "merchant": "Shell Station", "category": "Transport", "amount": "46.27", "type": "debit", "account": "Credit Card", "notes": "Fuel fill-up"}, {"date": "2026-11-21", "merchant": "AMC Theatres", "category": "Entertainment", "amount": "23.37", "type": "debit", "account": "Credit Card", "notes": "Movie tickets"}, {"date": "2026-11-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "92.56", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-11-23", "merchant": "Whole Foods", "category": "Groceries", "amount": "128.02", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-11-28", "merchant": "Local Ramen House", "category": "Dining", "amount": "31.14", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-11-28", "merchant": "Trader Joes", "category": "Groceries", "amount": "78.06", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-12-02", "merchant": "Netflix", "category": "Subscriptions", "amount": "17.99", "type": "debit", "account": "Credit Card", "notes": "Monthly streaming plan"}, {"date": "2026-12-02", "merchant": "Trader Joes", "category": "Groceries", "amount": "35.88", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-12-03", "merchant": "Cloudflare", "category": "Cloud & Dev", "amount": "20.00", "type": "credit", "account": "Business Card", "notes": "Billing credit"}, {"date": "2026-12-04", "merchant": "Uber", "category": "Transport", "amount": "31.06", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-12-05", "merchant": "Spotify Duo", "category": "Subscriptions", "amount": "16.99", "type": "debit", "account": "Credit Card", "notes": "Monthly music plan"}, {"date": "2026-12-05", "merchant": "CVS Pharmacy", "category": "Health", "amount": "10.19", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-12-06", "merchant": "Trader Joes", "category": "Groceries", "amount": "50.16", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-12-07", "merchant": "Local Ramen House", "category": "Dining", "amount": "28.37", "type": "debit", "account": "Credit Card", "notes": "Dinner"}, {"date": "2026-12-08", "merchant": "GitHub Copilot Pro", "category": "Subscriptions", "amount": "19.00", "type": "debit", "account": "Credit Card", "notes": "AI coding assistant"}, {"date": "2026-12-11", "merchant": "AWS Lightsail", "category": "Cloud & Dev", "amount": "24.00", "type": "debit", "account": "Business Card", "notes": "Staging server instance"}, {"date": "2026-12-11", "merchant": "Trader Joes", "category": "Groceries", "amount": "47.91", "type": "debit", "account": "Debit Card", "notes": "Produce and pantry"}, {"date": "2026-12-14", "merchant": "Adobe Creative Cloud", "category": "Subscriptions", "amount": "59.99", "type": "debit", "account": "Credit Card", "notes": "Design suite monthly"}, {"date": "2026-12-14", "merchant": "Metro Fiber Internet", "category": "Utilities", "amount": "69.99", "type": "debit", "account": "Checking", "notes": "Home gigabit internet"}, {"date": "2026-12-17", "merchant": "iCloud+ 2TB", "category": "Subscriptions", "amount": "9.99", "type": "debit", "account": "Debit Card", "notes": "Cloud backup storage"}, {"date": "2026-12-17", "merchant": "Amazon Marketplace", "category": "Shopping", "amount": "19.67", "type": "debit", "account": "Credit Card", "notes": "Household supplies"}, {"date": "2026-12-17", "merchant": "Uber", "category": "Transport", "amount": "30.10", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-12-18", "merchant": "Uber", "category": "Transport", "amount": "16.07", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-12-18", "merchant": "Chipotle", "category": "Dining", "amount": "15.81", "type": "debit", "account": "Credit Card", "notes": "Lunch order"}, {"date": "2026-12-19", "merchant": "Uber", "category": "Transport", "amount": "31.65", "type": "debit", "account": "Credit Card", "notes": "City ride"}, {"date": "2026-12-20", "merchant": "CityFit Gym", "category": "Health", "amount": "45.00", "type": "debit", "account": "Debit Card", "notes": "Monthly gym membership"}, {"date": "2026-12-21", "merchant": "Whole Foods", "category": "Groceries", "amount": "66.29", "type": "debit", "account": "Debit Card", "notes": "Weekly groceries"}, {"date": "2026-12-22", "merchant": "City Power & Light", "category": "Utilities", "amount": "110.99", "type": "debit", "account": "Checking", "notes": "Monthly electric bill"}, {"date": "2026-12-24", "merchant": "CVS Pharmacy", "category": "Health", "amount": "30.84", "type": "debit", "account": "Debit Card", "notes": "Pharmacy pickup"}, {"date": "2026-12-24", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "7.69", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}, {"date": "2026-12-26", "merchant": "Blue Bottle Coffee", "category": "Dining", "amount": "7.10", "type": "debit", "account": "Credit Card", "notes": "Coffee run"}];
+const SUBS = [
+  { name: 'Netflix', monthly: 17.99, action: 'keep' },
+  { name: 'Spotify Duo', monthly: 16.99, action: 'keep' },
+  { name: 'GitHub Copilot Pro', monthly: 19.00, action: 'keep' },
+  { name: 'AWS Lightsail', monthly: 24.00, action: 'keep' },
+  { name: 'Adobe Creative Cloud', monthly: 59.99, action: 'keep' },
+  { name: 'iCloud+ 2TB', monthly: 9.99, action: 'keep' },
+  { name: 'CityFit Gym', monthly: 45.00, action: 'keep' }
+];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DONUT_COLORS = ['#10B981','#2DD4BF','#F59E0B','#34D399','#A78BFA','#64748B'];
+
+const fmt = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function drawMonthlyChart(monthTotals, outlierMonths) {
+  const svg = document.getElementById('monthlyChart');
+  const max = Math.max(...monthTotals, 100);
+  const w = 720, h = 230, padL = 52, padR = 16, padT = 18, padB = 34;
+  const chartW = w - padL - padR;
+  const chartH = h - padT - padB;
+  const slot = chartW / 12;
+  const bw = slot * 0.62;
+  let out = `<line x1="${padL}" y1="${padT + chartH}" x2="${w - padR}" y2="${padT + chartH}" stroke="rgba(148,163,184,0.22)"/>`;
+  [0, 0.5, 1].forEach(frac => {
+    const y = padT + chartH - frac * chartH;
+    out += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(148,163,184,0.08)" stroke-dasharray="4 4"/>`;
+    out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11">$${Math.round(max * frac)}</text>`;
+  });
+  monthTotals.forEach((val, i) => {
+    const bh = Math.max(4, (val / max) * chartH);
+    const x = padL + i * slot + (slot - bw) / 2;
+    const y = padT + chartH - bh;
+    const color = outlierMonths.has(i) ? '#F59E0B' : '#10B981';
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${color}" opacity="0.92"><title>${MONTHS[i]} 2026: ${fmt(val)}</title></rect>`;
+    out += `<text x="${(x + bw/2).toFixed(1)}" y="${h - 12}" text-anchor="middle" fill="#9CA3AF" font-size="11" font-weight="600">${MONTHS[i]}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+function drawDonut(sortedCats, totalNet) {
+  const top5 = sortedCats.slice(0, 5);
+  const rest = sortedCats.slice(5).reduce((s, [, v]) => s + Math.max(0, v), 0);
+  const slices = rest > 0 ? [...top5, ['Other', rest]] : top5;
+  const r = 64, cx = 90, cy = 90, circ = 2 * Math.PI * r;
+  let offset = 0;
+  let svgHtml = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="24"/>`;
+  let legHtml = '';
+  slices.forEach(([name, val], idx) => {
+    const pct = totalNet > 0 ? (Math.max(0, val) / totalNet) : 0;
+    const dash = pct * circ;
+    const col = DONUT_COLORS[idx % DONUT_COLORS.length];
+    svgHtml += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="24" stroke-dasharray="${dash.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${name}: ${fmt(val)} (${(pct*100).toFixed(1)}%)</title></circle>`;
+    offset += dash;
+    legHtml += `<div class="leg-item"><span class="leg-left"><span class="swatch" style="background:${col}"></span>${name}</span><strong style="font-family:ui-monospace,monospace">${(pct*100).toFixed(0)}%</strong></div>`;
+  });
+  svgHtml += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#ECFDF5" font-family="ui-monospace, monospace" font-size="15" font-weight="800">$${(totalNet/1000).toFixed(1)}k</text>`;
+  svgHtml += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#9CA3AF" font-size="11">Net Spend</text>`;
+  document.getElementById('donutChart').innerHTML = svgHtml;
+  document.getElementById('donutLegend').innerHTML = legHtml;
+}
+
+function initStats() {
+  let gross = 0, refs = 0;
+  const cats = {};
+  const outliers = [];
+  const monthTotals = new Array(12).fill(0);
+  const outlierMonths = new Set();
+
+  TX.forEach(r => {
+    const a = parseFloat(r.amount);
+    const mIdx = parseInt(r.date.split('-')[1], 10) - 1;
+    if (r.type === 'credit') {
+      refs += a;
+      cats[r.category] = (cats[r.category] || 0) - a;
+      if (mIdx >= 0 && mIdx < 12) monthTotals[mIdx] -= a;
+    } else {
+      gross += a;
+      cats[r.category] = (cats[r.category] || 0) + a;
+      if (mIdx >= 0 && mIdx < 12) monthTotals[mIdx] += a;
+      if (a >= 250) {
+        outliers.push(r);
+        if (mIdx >= 0 && mIdx < 12) outlierMonths.add(mIdx);
+      }
+    }
+  });
+  const net = gross - refs;
+  document.getElementById('kpiRows').textContent = TX.length;
+  document.getElementById('kpiGross').textContent = fmt(gross);
+  document.getElementById('kpiRef').textContent = fmt(refs);
+  document.getElementById('kpiNet').textContent = fmt(net);
+
+  const sortedCats = Object.entries(cats).sort((a,b) => b[1]-a[1]);
+  drawMonthlyChart(monthTotals, outlierMonths);
+  drawDonut(sortedCats, net);
+
+  const maxC = Math.max(...sortedCats.map(c => c[1]), 1);
+  document.getElementById('catBars').innerHTML = sortedCats.map(([c,v]) =>
+    `<div class="bar-row"><div class="bar-top"><span>${c}</span><span style="font-family:ui-monospace,monospace">${fmt(v)}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(Math.max(0,v)/maxC*100).toFixed(1)}%"></div></div></div>`
+  ).join('');
+
+  document.getElementById('alertsBox').innerHTML = outliers.map(o =>
+    `<div class="alert"><div><strong>${o.merchant}</strong><div class="subtitle">${o.date} · ${o.notes}</div></div><strong style="color:var(--gold);font-family:ui-monospace,monospace">${fmt(parseFloat(o.amount))}</strong></div>`
+  ).join('');
+
+  const sel = document.getElementById('catFilter');
+  sortedCats.forEach(([c]) => { const opt = document.createElement('option'); opt.value = c; opt.textContent = c; sel.appendChild(opt); });
+}
+
+function renderSubs() {
+  let monthlySaved = 0;
+  SUBS.forEach(s => {
+    if (s.action === 'cancel') monthlySaved += s.monthly;
+    else if (s.action === 'revert') monthlySaved += s.monthly * 0.5;
+  });
+  document.getElementById('simSummary').textContent = `Monthly saved: ${fmt(monthlySaved)}`;
+  document.getElementById('kpiSave').textContent = fmt(monthlySaved * 12);
+
+  document.getElementById('subsBox').innerHTML = SUBS.map((s, idx) =>
+    `<div class="sub-item">
+      <div><strong>${s.name}</strong> <span class="subtitle" style="margin-left:8px">${fmt(s.monthly)}/mo · ${fmt(s.monthly*12)}/yr</span></div>
+      <div class="sim-btns">
+        <button class="sbtn keep ${s.action==='keep'?'active':''}" onclick="setSub(${idx},'keep')">Keep</button>
+        <button class="sbtn revert ${s.action==='revert'?'active':''}" onclick="setSub(${idx},'revert')">Revert (50%)</button>
+        <button class="sbtn cancel ${s.action==='cancel'?'active':''}" onclick="setSub(${idx},'cancel')">Cancel</button>
+      </div>
+    </div>`
+  ).join('');
+}
+window.setSub = (i, act) => { SUBS[i].action = act; renderSubs(); };
+
+let currentFiltered = TX;
+function renderTable() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const c = document.getElementById('catFilter').value;
+  const t = document.getElementById('typeFilter').value;
+  currentFiltered = TX.filter(r =>
+    (c === 'all' || r.category === c) &&
+    (t === 'all' || r.type === t) &&
+    (r.merchant.toLowerCase().includes(q) || r.notes.toLowerCase().includes(q))
+  );
+  document.getElementById('tblCount').textContent = `${currentFiltered.length} of ${TX.length} rows`;
+  document.getElementById('tbody').innerHTML = currentFiltered.map(r =>
+    `<tr><td>${r.date}</td><td><strong>${r.merchant}</strong></td><td>${r.category}</td><td>${r.account}</td><td style="color:var(--sub)">${r.notes}</td><td style="text-align:right" class="${r.type==='credit'?'amt-c':'amt-d'}">${r.type==='credit'?'+':''}${fmt(parseFloat(r.amount))}</td></tr>`
+  ).join('');
+}
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const head = 'date,merchant,category,amount,type,account,notes\n';
+  const body = currentFiltered.map(r => [r.date,r.merchant,r.category,r.amount,r.type,r.account,r.notes].map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob([head + body], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'filtered_transactions.csv'; a.click();
+});
+
+['q','catFilter','typeFilter'].forEach(id => document.getElementById(id).addEventListener('input', renderTable));
+initStats();
+renderSubs();
+renderTable();
+</script>
+</body>
+</html>

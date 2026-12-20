@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevPulse — Developer Analytics Dashboard</title>
+<style>
+  :root {
+    --bg: #080C16;
+    --panel: #0F1627;
+    --panel-2: #151E35;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #0081FB;
+    --cyan: #38BDF8;
+    --green: #10B981;
+    --amber: #F59E0B;
+    --rose: #F43F5E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  body.compact .card { padding: 14px; }
+  body.compact td, body.compact th { padding: 8px 10px; }
+  .shell { display: flex; min-height: 100vh; }
+  aside {
+    width: 230px; background: #0B1120; border-right: 1px solid var(--border);
+    padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
+  }
+  .brand { font-size: 20px; font-weight: 800; padding: 6px 12px 18px; display: flex; align-items: center; gap: 10px; }
+  .brand-dot { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--accent), var(--cyan)); }
+  .nav-btn {
+    background: transparent; border: none; color: var(--muted); text-align: left;
+    padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .nav-btn.active, .nav-btn:hover { background: rgba(0, 129, 251, 0.16); color: #FFFFFF; }
+  main { flex: 1; padding: 24px 28px; min-width: 0; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+  .topbar h1 { font-size: 24px; font-weight: 800; }
+  .range-group { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .range-btn {
+    border: none; background: transparent; color: var(--muted); padding: 6px 12px;
+    border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .range-btn.active { background: var(--accent); color: #FFFFFF; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .kpi-lbl { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .kpi-val { font-size: 28px; font-weight: 800; font-family: ui-monospace, monospace; }
+  .kpi-delta { font-size: 12px; margin-top: 6px; font-weight: 700; }
+  .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .feed-item { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .feed-item:last-child { border-bottom: none; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; font-family: ui-monospace, monospace; }
+  .ok { background: rgba(16, 185, 129, 0.16); color: var(--green); }
+  .warn { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+  .fail { background: rgba(244, 63, 94, 0.16); color: var(--rose); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  input[type="search"], select {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none;
+  }
+  input[type="search"] { flex: 1; min-width: 180px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  td { padding: 12px; border-bottom: 1px solid var(--border); }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .setting-row:last-child { border-bottom: none; }
+  .toggle { width: 42px; height: 24px; accent-color: var(--accent); cursor: pointer; }
+  @media (max-width: 900px) {
+    .shell { flex-direction: column; }
+    aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .brand { padding: 6px 12px; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><span class="brand-dot"></span>DevPulse</div>
+    <button class="nav-btn active" data-view="overview">Overview</button>
+    <button class="nav-btn" data-view="projects">Projects</button>
+    <button class="nav-btn" data-view="deployments">Deployments</button>
+    <button class="nav-btn" data-view="settings">Settings</button>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Developer Analytics Overview</h1>
+        <div style="font-size:13px;color:var(--muted)" id="alertStatus">Alerts: Enabled · Refresh: 30s</div>
+      </div>
+      <div class="range-group">
+        <button class="range-btn active" data-range="7d">7d</button>
+        <button class="range-btn" data-range="30d">30d</button>
+        <button class="range-btn" data-range="90d">90d</button>
+      </div>
+    </div>
+
+    <section class="view active" id="view-overview">
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-lbl">API Uptime</div><div class="kpi-val" id="kpiUptime">99.96%</div><div class="kpi-delta" style="color:var(--green)">+0.04% vs prev</div></div>
+        <div class="card"><div class="kpi-lbl">Build Success</div><div class="kpi-val" id="kpiBuild">96.4%</div><div class="kpi-delta" style="color:var(--green)">142 / 147 passed</div></div>
+        <div class="card"><div class="kpi-lbl">Open PRs</div><div class="kpi-val" id="kpiPrs">14</div><div class="kpi-delta" style="color:var(--amber)">3 awaiting review</div></div>
+        <div class="card"><div class="kpi-lbl">Latency p95</div><div class="kpi-val" id="kpiLat">184ms</div><div class="kpi-delta" style="color:var(--cyan)">-22ms faster</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title"><span>API Request Volume</span><span style="font-size:12px;color:var(--cyan)" id="chartRangeLbl">Last 7 days</span></div>
+          <svg id="usageChart" width="100%" height="210" viewBox="0 0 600 210"></svg>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Recent Deployments</span><span style="font-size:12px;color:var(--muted)">Production</span></div>
+          <div id="deployFeed"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Projects Directory</span><span style="font-size:12px;color:var(--muted)" id="projCount"></span></div>
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Search projects or owners..." />
+          <select id="statusFilter">
+            <option value="all">All Statuses</option>
+            <option value="healthy">Healthy</option>
+            <option value="degraded">Degraded</option>
+            <option value="failing">Failing</option>
+          </select>
+        </div>
+        <table>
+          <thead><tr><th>Project</th><th>Owner</th><th>Last Deploy</th><th>Builds</th><th>Status</th></tr></thead>
+          <tbody id="projectRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="card">
+        <div class="card-title"><span>All Tracked Services</span></div>
+        <table>
+          <thead><tr><th>Project</th><th>Owner</th><th>Runtime</th><th>Latency p95</th><th>Status</th></tr></thead>
+          <tbody id="projectFullRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-deployments">
+      <div class="card">
+        <div class="card-title"><span>Deployment Activity Log</span></div>
+        <div id="deployFullFeed"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="card" style="max-width:620px">
+        <div class="card-title"><span>Dashboard Preferences</span></div>
+        <div class="setting-row">
+          <div><strong>Compact Density</strong><div style="font-size:12px;color:var(--muted)">Tighter card and table spacing</div></div>
+          <input type="checkbox" class="toggle" id="optCompact">
+        </div>
+        <div class="setting-row">
+          <div><strong>Failure Alerts</strong><div style="font-size:12px;color:var(--muted)">Notify on broken builds or p95 spikes</div></div>
+          <input type="checkbox" class="toggle" id="optAlerts" checked>
+        </div>
+        <div class="setting-row">
+          <div><strong>Auto-Refresh (30s)</strong><div style="font-size:12px;color:var(--muted)">Poll live health metrics automatically</div></div>
+          <input type="checkbox" class="toggle" id="optRefresh" checked>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const ranges = {
+  '7d': { uptime:'99.96%', build:'96.4%', prs:'14', lat:'184ms', lbl:'Last 7 days', pts:[42,58,51,69,64,82,77] },
+  '30d': { uptime:'99.91%', build:'95.1%', prs:'28', lat:'206ms', lbl:'Last 30 days', pts:[36,44,49,47,62,71,68,79,84,81] },
+  '90d': { uptime:'99.84%', build:'93.8%', prs:'41', lat:'229ms', lbl:'Last 90 days', pts:[28,33,39,46,52,48,61,67,74,80,86,91] }
+};
+
+const projects = [
+  { name:'edge-gateway', owner:'Core Infra', deploy:'12m ago', builds:'98%', lat:'92ms', runtime:'Rust', status:'healthy' },
+  { name:'billing-worker', owner:'Payments', deploy:'38m ago', builds:'95%', lat:'148ms', runtime:'Python', status:'healthy' },
+  { name:'search-indexer', owner:'Discovery', deploy:'2h ago', builds:'84%', lat:'312ms', runtime:'Go', status:'degraded' },
+  { name:'docs-portal', owner:'DevRel', deploy:'4h ago', builds:'100%', lat:'64ms', runtime:'Node 22', status:'healthy' },
+  { name:'webhook-relay', owner:'Platform', deploy:'6h ago', builds:'72%', lat:'418ms', runtime:'Node 22', status:'failing' },
+  { name:'auth-service', owner:'Security', deploy:'1d ago', builds:'99%', lat:'110ms', runtime:'Go', status:'healthy' }
+];
+
+const deploys = [
+  { svc:'edge-gateway', env:'prod', commit:'a8f21d', time:'12m ago', state:'ok' },
+  { svc:'billing-worker', env:'prod', commit:'c31e09', time:'38m ago', state:'ok' },
+  { svc:'search-indexer', env:'staging', commit:'7d4b12', time:'2h ago', state:'warn' },
+  { svc:'webhook-relay', env:'prod', commit:'9f02ac', time:'6h ago', state:'fail' },
+  { svc:'docs-portal', env:'prod', commit:'51be84', time:'4h ago', state:'ok' }
+];
+
+function badgeHtml(s) {
+  const cls = s === 'healthy' || s === 'ok' ? 'ok' : (s === 'degraded' || s === 'warn' ? 'warn' : 'fail');
+  return `<span class="badge ${cls}">${s.toUpperCase()}</span>`;
+}
+
+function drawChart(pts) {
+  const svg = document.getElementById('usageChart');
+  const w = 600, h = 210, pad = 28;
+  const max = Math.max(...pts) + 10;
+  const stepX = (w - pad * 2) / (pts.length - 1);
+  const coords = pts.map((v, i) => [pad + i * stepX, h - pad - (v / max) * (h - pad * 2)]);
+  const line = coords.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const area = `${line} L${coords[coords.length-1][0]},${h-pad} L${coords[0][0]},${h-pad} Z`;
+  const dots = coords.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#38BDF8" stroke="#080C16" stroke-width="2"><title>${Math.round(max - (p[1]-pad)/(h-pad*2)*max)}k req/min</title></circle>`).join('');
+  svg.innerHTML = `
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0081FB" stop-opacity="0.35"/><stop offset="100%" stop-color="#0081FB" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="rgba(148,163,184,0.2)"/>
+    <path d="${area}" fill="url(#cg)"/>
+    <path d="${line}" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dots}`;
+}
+
+function renderProjects() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const st = document.getElementById('statusFilter').value;
+  const filtered = projects.filter(p =>
+    (st === 'all' || p.status === st) &&
+    (p.name.toLowerCase().includes(q) || p.owner.toLowerCase().includes(q))
+  );
+  document.getElementById('projCount').textContent = `${filtered.length} of ${projects.length} shown`;
+  document.getElementById('projectRows').innerHTML = filtered.map(p =>
+    `<tr><td><strong>${p.name}</strong></td><td>${p.owner}</td><td>${p.deploy}</td><td style="font-family:ui-monospace,monospace">${p.builds}</td><td>${badgeHtml(p.status)}</td></tr>`
+  ).join('');
+  document.getElementById('projectFullRows').innerHTML = projects.map(p =>
+    `<tr><td><strong>${p.name}</strong></td><td>${p.owner}</td><td>${p.runtime}</td><td style="font-family:ui-monospace,monospace">${p.lat}</td><td>${badgeHtml(p.status)}</td></tr>`
+  ).join('');
+}
+
+function renderDeploys() {
+  const html = deploys.map(d =>
+    `<div class="feed-item"><div><strong>${d.svc}</strong> <span style="color:var(--muted)">(${d.env} · ${d.commit})</span></div><div>${badgeHtml(d.state)} <span style="color:var(--muted);margin-left:6px">${d.time}</span></div></div>`
+  ).join('');
+  document.getElementById('deployFeed').innerHTML = html;
+  document.getElementById('deployFullFeed').innerHTML = html;
+}
+
+function updateSettingsText() {
+  const alerts = document.getElementById('optAlerts').checked ? 'Enabled' : 'Muted';
+  const ref = document.getElementById('optRefresh').checked ? '30s' : 'Paused';
+  document.getElementById('alertStatus').textContent = `Alerts: ${alerts} · Refresh: ${ref}`;
+  document.body.classList.toggle('compact', document.getElementById('optCompact').checked);
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.view;
+    document.querySelectorAll('.view').forEach(sec => sec.classList.toggle('active', sec.id === 'view-' + v));
+    document.getElementById('pageTitle').textContent =
+      v === 'overview' ? 'Developer Analytics Overview' : v.charAt(0).toUpperCase() + v.slice(1);
+  });
+});
+
+document.querySelectorAll('.range-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const r = ranges[btn.dataset.range];
+    document.getElementById('kpiUptime').textContent = r.uptime;
+    document.getElementById('kpiBuild').textContent = r.build;
+    document.getElementById('kpiPrs').textContent = r.prs;
+    document.getElementById('kpiLat').textContent = r.lat;
+    document.getElementById('chartRangeLbl').textContent = r.lbl;
+    drawChart(r.pts);
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', renderProjects);
+document.getElementById('statusFilter').addEventListener('change', renderProjects);
+['optCompact','optAlerts','optRefresh'].forEach(id => document.getElementById(id).addEventListener('change', updateSettingsText));
+
+drawChart(ranges['7d'].pts);
+renderProjects();
+renderDeploys();
+</script>
+</body>
+</html>
+

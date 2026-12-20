@@ -1,0 +1,272 @@
+date,merchant,category,amount,type,account,notes
+2026-01-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-01-04,Shell Station,Transport,58.60,debit,Credit Card,Fuel fill-up
+2026-01-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-01-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-01-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-01-12,Blue Bottle Coffee,Dining,9.59,debit,Credit Card,Coffee run
+2026-01-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-01-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-01-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-01-17,CVS Pharmacy,Health,31.67,debit,Debit Card,Pharmacy pickup
+2026-01-18,Blue Bottle Coffee,Dining,9.80,debit,Credit Card,Coffee run
+2026-01-19,CVS Pharmacy,Health,11.01,debit,Debit Card,Pharmacy pickup
+2026-01-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-01-22,City Power & Light,Utilities,119.62,debit,Checking,Monthly electric bill
+2026-01-22,Blue Bottle Coffee,Dining,10.14,debit,Credit Card,Coffee run
+2026-01-22,Trader Joes,Groceries,75.63,debit,Debit Card,Produce and pantry
+2026-01-26,Shell Station,Transport,45.23,debit,Credit Card,Fuel fill-up
+2026-01-28,Trader Joes,Groceries,41.78,debit,Debit Card,Produce and pantry
+2026-01-28,Shell Station,Transport,35.98,debit,Credit Card,Fuel fill-up
+2026-02-01,Amazon Marketplace,Shopping,61.34,debit,Credit Card,Household supplies
+2026-02-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-02-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-02-07,AMC Theatres,Entertainment,35.28,debit,Credit Card,Movie tickets
+2026-02-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-02-08,Shell Station,Transport,41.98,debit,Credit Card,Fuel fill-up
+2026-02-09,Amazon Marketplace,Shopping,42.50,credit,Credit Card,Returned USB-C hub
+2026-02-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-02-11,Whole Foods,Groceries,99.71,debit,Debit Card,Weekly groceries
+2026-02-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-02-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-02-14,Uber,Transport,18.61,debit,Credit Card,City ride
+2026-02-15,CVS Pharmacy,Health,12.23,debit,Debit Card,Pharmacy pickup
+2026-02-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-02-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-02-22,City Power & Light,Utilities,80.11,debit,Checking,Monthly electric bill
+2026-02-22,Blue Bottle Coffee,Dining,7.92,debit,Credit Card,Coffee run
+2026-02-22,Shell Station,Transport,51.45,debit,Credit Card,Fuel fill-up
+2026-02-25,CVS Pharmacy,Health,34.27,debit,Debit Card,Pharmacy pickup
+2026-02-25,Uber,Transport,16.03,debit,Credit Card,City ride
+2026-02-28,Blue Bottle Coffee,Dining,10.70,debit,Credit Card,Coffee run
+2026-03-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-03-02,Local Ramen House,Dining,27.48,debit,Credit Card,Dinner
+2026-03-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-03-07,Shell Station,Transport,36.86,debit,Credit Card,Fuel fill-up
+2026-03-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-03-09,CVS Pharmacy,Health,37.79,debit,Debit Card,Pharmacy pickup
+2026-03-09,Amazon Marketplace,Shopping,34.24,debit,Credit Card,Household supplies
+2026-03-09,Trader Joes,Groceries,88.94,debit,Debit Card,Produce and pantry
+2026-03-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-03-12,Chipotle,Dining,19.55,debit,Credit Card,Lunch order
+2026-03-13,Whole Foods,Groceries,136.63,debit,Debit Card,Weekly groceries
+2026-03-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-03-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-03-14,Whole Foods,Groceries,61.68,debit,Debit Card,Weekly groceries
+2026-03-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-03-17,Amazon Marketplace,Shopping,22.64,debit,Credit Card,Household supplies
+2026-03-17,Trader Joes,Groceries,87.71,debit,Debit Card,Produce and pantry
+2026-03-18,Blue Bottle Coffee,Dining,6.48,debit,Credit Card,Coffee run
+2026-03-19,JetBrains All Products Annual,Cloud & Dev,289.00,debit,Business Card,Annual IDE renewal spike
+2026-03-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-03-20,AMC Theatres,Entertainment,22.62,debit,Credit Card,Movie tickets
+2026-03-22,City Power & Light,Utilities,96.18,debit,Checking,Monthly electric bill
+2026-03-22,Amazon Marketplace,Shopping,85.12,debit,Credit Card,Household supplies
+2026-03-23,Uber,Transport,18.83,debit,Credit Card,City ride
+2026-03-24,AMC Theatres,Entertainment,28.68,debit,Credit Card,Movie tickets
+2026-03-26,Uber,Transport,24.72,debit,Credit Card,City ride
+2026-04-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-04-04,Trader Joes,Groceries,74.17,debit,Debit Card,Produce and pantry
+2026-04-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-04-05,Whole Foods,Groceries,49.30,debit,Debit Card,Weekly groceries
+2026-04-06,Uber,Transport,22.17,debit,Credit Card,City ride
+2026-04-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-04-08,Whole Foods,Groceries,106.38,debit,Debit Card,Weekly groceries
+2026-04-09,Amazon Marketplace,Shopping,31.64,debit,Credit Card,Household supplies
+2026-04-09,Whole Foods,Groceries,110.92,debit,Debit Card,Weekly groceries
+2026-04-09,Amazon Marketplace,Shopping,21.66,debit,Credit Card,Household supplies
+2026-04-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-04-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-04-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-04-14,Uber,Transport,26.58,debit,Credit Card,City ride
+2026-04-14,AMC Theatres,Entertainment,29.35,debit,Credit Card,Movie tickets
+2026-04-15,Target,Groceries,18.20,credit,Debit Card,Damaged item refund
+2026-04-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-04-17,Amazon Marketplace,Shopping,73.94,debit,Credit Card,Household supplies
+2026-04-18,Amazon Marketplace,Shopping,26.23,debit,Credit Card,Household supplies
+2026-04-19,Blue Bottle Coffee,Dining,5.54,debit,Credit Card,Coffee run
+2026-04-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-04-22,City Power & Light,Utilities,92.85,debit,Checking,Monthly electric bill
+2026-04-22,Shell Station,Transport,40.68,debit,Credit Card,Fuel fill-up
+2026-04-22,Local Ramen House,Dining,23.84,debit,Credit Card,Dinner
+2026-04-24,CVS Pharmacy,Health,26.79,debit,Debit Card,Pharmacy pickup
+2026-04-26,Amazon Marketplace,Shopping,74.95,debit,Credit Card,Household supplies
+2026-04-28,Uber,Transport,31.76,debit,Credit Card,City ride
+2026-04-28,Chipotle,Dining,25.67,debit,Credit Card,Lunch order
+2026-04-28,Trader Joes,Groceries,61.21,debit,Debit Card,Produce and pantry
+2026-05-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-05-02,Trader Joes,Groceries,70.18,debit,Debit Card,Produce and pantry
+2026-05-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-05-06,Amazon Marketplace,Shopping,56.27,debit,Credit Card,Household supplies
+2026-05-06,AMC Theatres,Entertainment,37.18,debit,Credit Card,Movie tickets
+2026-05-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-05-08,Whole Foods,Groceries,67.40,debit,Debit Card,Weekly groceries
+2026-05-08,Local Ramen House,Dining,26.73,debit,Credit Card,Dinner
+2026-05-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-05-12,CVS Pharmacy,Health,22.19,debit,Debit Card,Pharmacy pickup
+2026-05-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-05-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-05-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-05-17,Local Ramen House,Dining,35.34,debit,Credit Card,Dinner
+2026-05-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-05-21,Uber,Transport,14.75,credit,Credit Card,Fare adjustment credit
+2026-05-22,City Power & Light,Utilities,125.86,debit,Checking,Monthly electric bill
+2026-05-26,Amazon Marketplace,Shopping,36.82,debit,Credit Card,Household supplies
+2026-05-27,AMC Theatres,Entertainment,35.48,debit,Credit Card,Movie tickets
+2026-05-27,CVS Pharmacy,Health,29.10,debit,Debit Card,Pharmacy pickup
+2026-05-28,Whole Foods,Groceries,53.58,debit,Debit Card,Weekly groceries
+2026-06-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-06-02,Whole Foods,Groceries,99.33,debit,Debit Card,Weekly groceries
+2026-06-04,Local Ramen House,Dining,29.30,debit,Credit Card,Dinner
+2026-06-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-06-06,Shell Station,Transport,43.95,debit,Credit Card,Fuel fill-up
+2026-06-07,Amazon Marketplace,Shopping,44.88,debit,Credit Card,Household supplies
+2026-06-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-06-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-06-13,Local Ramen House,Dining,32.41,debit,Credit Card,Dinner
+2026-06-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-06-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-06-14,Uber,Transport,21.74,debit,Credit Card,City ride
+2026-06-15,Amazon Marketplace,Shopping,48.28,debit,Credit Card,Household supplies
+2026-06-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-06-19,Blue Bottle Coffee,Dining,9.73,debit,Credit Card,Coffee run
+2026-06-19,CVS Pharmacy,Health,13.89,debit,Debit Card,Pharmacy pickup
+2026-06-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-06-22,City Power & Light,Utilities,122.01,debit,Checking,Monthly electric bill
+2026-06-24,Shell Station,Transport,46.22,debit,Credit Card,Fuel fill-up
+2026-06-25,Chipotle,Dining,20.92,debit,Credit Card,Lunch order
+2026-06-26,Uber,Transport,29.45,debit,Credit Card,City ride
+2026-06-27,Whole Foods,Groceries,66.30,debit,Debit Card,Weekly groceries
+2026-06-30,Best Buy,Shopping,64.99,credit,Credit Card,Price match refund
+2026-07-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-07-04,Shell Station,Transport,57.73,debit,Credit Card,Fuel fill-up
+2026-07-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-07-05,Local Ramen House,Dining,29.89,debit,Credit Card,Dinner
+2026-07-07,CVS Pharmacy,Health,33.92,debit,Debit Card,Pharmacy pickup
+2026-07-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-07-09,Amazon Marketplace,Shopping,62.40,debit,Credit Card,Household supplies
+2026-07-09,CVS Pharmacy,Health,16.25,debit,Debit Card,Pharmacy pickup
+2026-07-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-07-11,Delta Airlines Roundtrip,Travel,842.50,debit,Credit Card,Conference flight booking
+2026-07-11,Local Ramen House,Dining,40.47,debit,Credit Card,Dinner
+2026-07-12,Blue Bottle Coffee,Dining,11.48,debit,Credit Card,Coffee run
+2026-07-13,AMC Theatres,Entertainment,37.91,debit,Credit Card,Movie tickets
+2026-07-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-07-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-07-16,Uber,Transport,16.61,debit,Credit Card,City ride
+2026-07-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-07-18,Whole Foods,Groceries,55.40,debit,Debit Card,Weekly groceries
+2026-07-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-07-20,Chipotle,Dining,24.96,debit,Credit Card,Lunch order
+2026-07-22,City Power & Light,Utilities,135.87,debit,Checking,Monthly electric bill
+2026-07-23,Chipotle,Dining,21.89,debit,Credit Card,Lunch order
+2026-07-27,Local Ramen House,Dining,19.15,debit,Credit Card,Dinner
+2026-08-01,Local Ramen House,Dining,43.27,debit,Credit Card,Dinner
+2026-08-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-08-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-08-05,Blue Bottle Coffee,Dining,7.28,debit,Credit Card,Coffee run
+2026-08-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-08-08,Blue Bottle Coffee,Dining,10.40,debit,Credit Card,Coffee run
+2026-08-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-08-12,Steam Store,Entertainment,29.99,credit,Credit Card,Game refund
+2026-08-12,Local Ramen House,Dining,39.33,debit,Credit Card,Dinner
+2026-08-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-08-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-08-14,Whole Foods,Groceries,64.24,debit,Debit Card,Weekly groceries
+2026-08-15,Local Ramen House,Dining,37.55,debit,Credit Card,Dinner
+2026-08-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-08-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-08-20,Trader Joes,Groceries,61.15,debit,Debit Card,Produce and pantry
+2026-08-22,City Power & Light,Utilities,84.09,debit,Checking,Monthly electric bill
+2026-08-22,CVS Pharmacy,Health,41.60,debit,Debit Card,Pharmacy pickup
+2026-08-27,CVS Pharmacy,Health,32.22,debit,Debit Card,Pharmacy pickup
+2026-09-01,AMC Theatres,Entertainment,23.13,debit,Credit Card,Movie tickets
+2026-09-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-09-03,Chipotle,Dining,12.96,debit,Credit Card,Lunch order
+2026-09-03,Chipotle,Dining,14.11,debit,Credit Card,Lunch order
+2026-09-04,DoorDash,Dining,21.40,credit,Credit Card,Missing item credit
+2026-09-04,Uber,Transport,12.81,debit,Credit Card,City ride
+2026-09-04,Uber,Transport,31.69,debit,Credit Card,City ride
+2026-09-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-09-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-09-09,CVS Pharmacy,Health,37.41,debit,Debit Card,Pharmacy pickup
+2026-09-09,Chipotle,Dining,25.07,debit,Credit Card,Lunch order
+2026-09-10,Trader Joes,Groceries,92.09,debit,Debit Card,Produce and pantry
+2026-09-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-09-11,Whole Foods,Groceries,55.73,debit,Debit Card,Weekly groceries
+2026-09-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-09-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-09-15,Trader Joes,Groceries,47.87,debit,Debit Card,Produce and pantry
+2026-09-15,Chipotle,Dining,22.41,debit,Credit Card,Lunch order
+2026-09-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-09-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-09-22,City Power & Light,Utilities,105.63,debit,Checking,Monthly electric bill
+2026-09-25,Local Ramen House,Dining,37.98,debit,Credit Card,Dinner
+2026-09-27,Whole Foods,Groceries,73.26,debit,Debit Card,Weekly groceries
+2026-09-28,CVS Pharmacy,Health,14.20,debit,Debit Card,Pharmacy pickup
+2026-10-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-10-03,Trader Joes,Groceries,78.84,debit,Debit Card,Produce and pantry
+2026-10-03,Uber,Transport,26.12,debit,Credit Card,City ride
+2026-10-04,Trader Joes,Groceries,66.41,debit,Debit Card,Produce and pantry
+2026-10-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-10-07,Shell Station,Transport,39.70,debit,Credit Card,Fuel fill-up
+2026-10-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-10-08,AMC Theatres,Entertainment,29.08,debit,Credit Card,Movie tickets
+2026-10-09,Whole Foods,Groceries,115.57,debit,Debit Card,Weekly groceries
+2026-10-09,Whole Foods,Groceries,112.87,debit,Debit Card,Weekly groceries
+2026-10-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-10-11,Amazon Marketplace,Shopping,60.72,debit,Credit Card,Household supplies
+2026-10-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-10-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-10-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-10-17,Shell Station,Transport,60.17,debit,Credit Card,Fuel fill-up
+2026-10-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-10-22,City Power & Light,Utilities,80.42,debit,Checking,Monthly electric bill
+2026-10-26,CVS Pharmacy,Health,9.26,debit,Debit Card,Pharmacy pickup
+2026-10-27,Micro Center Electronics,Shopping,619.99,debit,Credit Card,4K monitor replacement
+2026-11-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-11-04,Shell Station,Transport,55.84,debit,Credit Card,Fuel fill-up
+2026-11-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-11-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-11-09,Trader Joes,Groceries,70.98,debit,Debit Card,Produce and pantry
+2026-11-09,CVS Pharmacy,Health,24.99,debit,Debit Card,Pharmacy pickup
+2026-11-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-11-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-11-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-11-15,Chipotle,Dining,15.71,debit,Credit Card,Lunch order
+2026-11-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-11-18,Whole Foods,Groceries,12.60,credit,Debit Card,Duplicate scan refund
+2026-11-18,Whole Foods,Groceries,135.12,debit,Debit Card,Weekly groceries
+2026-11-19,Blue Bottle Coffee,Dining,9.81,debit,Credit Card,Coffee run
+2026-11-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-11-21,Shell Station,Transport,46.27,debit,Credit Card,Fuel fill-up
+2026-11-21,AMC Theatres,Entertainment,23.37,debit,Credit Card,Movie tickets
+2026-11-22,City Power & Light,Utilities,92.56,debit,Checking,Monthly electric bill
+2026-11-23,Whole Foods,Groceries,128.02,debit,Debit Card,Weekly groceries
+2026-11-28,Local Ramen House,Dining,31.14,debit,Credit Card,Dinner
+2026-11-28,Trader Joes,Groceries,78.06,debit,Debit Card,Produce and pantry
+2026-12-02,Netflix,Subscriptions,17.99,debit,Credit Card,Monthly streaming plan
+2026-12-02,Trader Joes,Groceries,35.88,debit,Debit Card,Produce and pantry
+2026-12-03,Cloudflare,Cloud & Dev,20.00,credit,Business Card,Billing credit
+2026-12-04,Uber,Transport,31.06,debit,Credit Card,City ride
+2026-12-05,Spotify Duo,Subscriptions,16.99,debit,Credit Card,Monthly music plan
+2026-12-05,CVS Pharmacy,Health,10.19,debit,Debit Card,Pharmacy pickup
+2026-12-06,Trader Joes,Groceries,50.16,debit,Debit Card,Produce and pantry
+2026-12-07,Local Ramen House,Dining,28.37,debit,Credit Card,Dinner
+2026-12-08,GitHub Copilot Pro,Subscriptions,19.00,debit,Credit Card,AI coding assistant
+2026-12-11,AWS Lightsail,Cloud & Dev,24.00,debit,Business Card,Staging server instance
+2026-12-11,Trader Joes,Groceries,47.91,debit,Debit Card,Produce and pantry
+2026-12-14,Adobe Creative Cloud,Subscriptions,59.99,debit,Credit Card,Design suite monthly
+2026-12-14,Metro Fiber Internet,Utilities,69.99,debit,Checking,Home gigabit internet
+2026-12-17,iCloud+ 2TB,Subscriptions,9.99,debit,Debit Card,Cloud backup storage
+2026-12-17,Amazon Marketplace,Shopping,19.67,debit,Credit Card,Household supplies
+2026-12-17,Uber,Transport,30.10,debit,Credit Card,City ride
+2026-12-18,Uber,Transport,16.07,debit,Credit Card,City ride
+2026-12-18,Chipotle,Dining,15.81,debit,Credit Card,Lunch order
+2026-12-19,Uber,Transport,31.65,debit,Credit Card,City ride
+2026-12-20,CityFit Gym,Health,45.00,debit,Debit Card,Monthly gym membership
+2026-12-21,Whole Foods,Groceries,66.29,debit,Debit Card,Weekly groceries
+2026-12-22,City Power & Light,Utilities,110.99,debit,Checking,Monthly electric bill
+2026-12-24,CVS Pharmacy,Health,30.84,debit,Debit Card,Pharmacy pickup
+2026-12-24,Blue Bottle Coffee,Dining,7.69,debit,Credit Card,Coffee run
+2026-12-26,Blue Bottle Coffee,Dining,7.10,debit,Credit Card,Coffee run

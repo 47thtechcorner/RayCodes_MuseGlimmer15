@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#111B33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0081FB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="760" fill="url(#bg)"/>
+
+  <!-- Top Navbar -->
+  <rect x="0" y="0" width="1200" height="72" fill="#080D1A" opacity="0.92"/>
+  <line x1="0" y1="72" x2="1200" y2="72" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="64" cy="36" r="14" fill="url(#accent)"/>
+  <text x="90" y="42" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="800">CloudDock</text>
+  <text x="480" y="41" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Product</text>
+  <text x="575" y="41" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Pricing</text>
+  <text x="665" y="41" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Docs</text>
+  <text x="740" y="41" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Changelog</text>
+  <rect x="1020" y="18" width="128" height="36" rx="8" fill="url(#accent)"/>
+  <text x="1084" y="41" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Get Started</text>
+
+  <!-- Hero Section -->
+  <rect x="64" y="128" width="186" height="30" rx="15" fill="#13233F" stroke="#38BDF8" stroke-width="1"/>
+  <text x="157" y="148" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">DEPLOY IN 90 SECONDS</text>
+  <text x="64" y="218" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="52" font-weight="900">Ship containers</text>
+  <text x="64" y="276" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="52" font-weight="900">without YAML hell.</text>
+  <text x="64" y="324" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="19">One CLI push provisions TLS, autoscaling, preview links, and live logs</text>
+  <text x="64" y="352" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="19">across 12 global edge regions automatically.</text>
+
+  <!-- Buttons -->
+  <rect x="64" y="388" width="184" height="48" rx="10" fill="url(#accent)"/>
+  <text x="156" y="418" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Start Free Trial</text>
+  <rect x="264" y="388" width="160" height="48" rx="10" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <text x="344" y="418" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">View Live Demo</text>
+
+  <!-- Hero Terminal Card -->
+  <rect x="730" y="132" width="418" height="296" rx="16" fill="#070B14" stroke="#1E293B" stroke-width="1.5"/>
+  <circle cx="760" cy="158" r="6" fill="#F43F5E"/>
+  <circle cx="780" cy="158" r="6" fill="#F59E0B"/>
+  <circle cx="800" cy="158" r="6" fill="#10B981"/>
+  <text x="828" y="162" fill="#64748B" font-family="ui-monospace, monospace" font-size="12">clouddock deploy</text>
+  <text x="760" y="210" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="14">$ dock push api-server</text>
+  <text x="760" y="246" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">Building image.......... 4.2s</text>
+  <text x="760" y="276" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13">Pushing 3 layers........ 1.8s</text>
+  <text x="760" y="306" fill="#10B981" font-family="ui-monospace, monospace" font-size="13">✓ TLS cert issued</text>
+  <text x="760" y="336" fill="#10B981" font-family="ui-monospace, monospace" font-size="13">✓ 12 regions healthy</text>
+  <text x="760" y="384" fill="#FFD400" font-family="ui-monospace, monospace" font-size="14" font-weight="700">Live: https://api.clouddock.dev</text>
+
+  <!-- 3 Feature Cards -->
+  <rect x="64" y="486" width="336" height="178" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <rect x="88" y="510" width="42" height="42" rx="10" fill="#13233F"/>
+  <text x="109" y="537" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="18" font-weight="800">⚡</text>
+  <text x="88" y="584" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Zero-Downtime Rollouts</text>
+  <text x="88" y="614" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Blue-green health checks shift traffic</text>
+  <text x="88" y="636" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">only after endpoints pass verification.</text>
+
+  <rect x="432" y="486" width="336" height="178" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <rect x="456" y="510" width="42" height="42" rx="10" fill="#13233F"/>
+  <text x="477" y="537" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="18" font-weight="800">◈</text>
+  <text x="456" y="584" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Instant Branch Previews</text>
+  <text x="456" y="614" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Every pull request gets an isolated</text>
+  <text x="456" y="636" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">HTTPS link in under 30 seconds.</text>
+
+  <rect x="800" y="486" width="348" height="178" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+  <rect x="824" y="510" width="42" height="42" rx="10" fill="#13233F"/>
+  <text x="845" y="537" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="18" font-weight="800">◎</text>
+  <text x="824" y="584" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="19" font-weight="800">Unified Trace Logs</text>
+  <text x="824" y="614" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">Stream stdout, latency spikes, and</text>
+  <text x="824" y="636" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">crash stacks inside one browser tab.</text>
+
+  <!-- Footer -->
+  <line x1="64" y1="704" x2="1148" y2="704" stroke="#1E293B" stroke-width="1"/>
+  <text x="64" y="734" fill="#64748B" font-family="system-ui, sans-serif" font-size="13">© 2026 CloudDock Inc. · 99.99% Uptime SLA</text>
+  <text x="1148" y="734" text-anchor="end" fill="#64748B" font-family="system-ui, sans-serif" font-size="13">Status · Security · GitHub</text>
+</svg>
+
